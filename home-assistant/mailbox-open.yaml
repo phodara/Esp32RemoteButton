@@ -1,0 +1,33 @@
+alias: "Mailbox lights"
+triggers:
+  - trigger: state
+    id: opened
+    entity_id: binary_sensor.doorsensor
+    from: "off"
+    to: "on"
+  - trigger: state
+    id: acknowledged
+    entity_id: binary_sensor.living_room_mailboxsmartindicator_mailbox_acknowledge
+    from: "off"
+    to: "on"
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: opened
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id:
+                - light.living_room_mailboxsmartindicator
+                - light.third_reality_inc_3rsnl02043z
+      - conditions:
+          - condition: trigger
+            id: acknowledged
+        sequence:
+          - action: light.turn_off
+            target:
+              entity_id:
+                - light.living_room_mailboxsmartindicator
+                - light.third_reality_inc_3rsnl02043z
+mode: queued
